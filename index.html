@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI-Regulatory Analyst · Forte Style</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forte-magenta: #A31551;
+      --forte-dark-magenta: #4A0221;
+      --forte-sky-blue: #61CFFF;
+      --forte-coral: #FC9385;
+
+      --bg-page: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --border-soft: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: var(--forte-dark-magenta);
+      color: #ffffff;
+      padding: 14px 32px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0%, var(--forte-coral), var(--forte-magenta));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-text-title {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-weight: 300;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .header-meta {
+      font-size: 11px;
+      text-align: right;
+      opacity: 0.9;
+    }
+
+    /* MAIN LAYOUT */
+    .app-main {
+      flex: 1;
+      padding: 28px 24px 32px;
+    }
+
+    .main-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .card-header {
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--forte-dark-magenta);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .step-label {
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--forte-magenta);
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    textarea:focus {
+      border-color: var(--forte-magenta);
+      box-shadow: 0 0 0 1px rgba(163, 21, 81, 0.35);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background-image: linear-gradient(135deg, var(--forte-dark-magenta), var(--forte-magenta));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(74, 2, 33, 0.55);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(74, 2, 33, 0.70);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 3px 8px rgba(74, 2, 33, 0.65);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .status-text.error {
+      color: #b91c1c;
+    }
+
+    /* TITLE + PDF KNOPKA */
+    .right-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--forte-magenta);
+      font-weight: 600;
+    }
+
+    .download-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--forte-dark-magenta);
+      font-weight: 600;
+    }
+
+    .download-btn:hover {
+      background: #f9fafb;
+    }
+
+    .result-card {
+      margin-bottom: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.85);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .result-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--forte-dark-magenta);
+      margin-bottom: 6px;
+    }
+
+    .result-body {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Lists */
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    .category-title {
+      font-weight: 600;
+      margin-top: 4px;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    /* Accordion */
+    .accordion-header {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .accordion-header span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--forte-dark-magenta);
+    }
+
+    .accordion-toggle {
+      font-size: 16px;
+      transform-origin: center;
+      transition: transform 0.18s ease;
+      color: var(--text-muted);
+    }
+
+    .accordion-content {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .accordion-header.open + .accordion-content {
+      display: block;
+    }
+
+    .accordion-header.open .accordion-toggle {
+      transform: rotate(180deg);
+    }
+
+    .clarifying-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid #e3e3e3;
+      margin-bottom: 6px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      font-size: 12px;
+      font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    @media print {
+      body {
+        font-family: "Times New Roman", serif;
+        font-size: 14pt;
+        line-height: 1.5;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-icon">AI</div>
+        <div>
+          <div class="brand-text-title">AI-REGULATORY ANALYST</div>
+          <div class="brand-text-sub">
+            Введи описание банковского проекта — агент сформирует регуляторный и бизнес-анализ.
+          </div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div>Internal prototype</div>
+        <div style="opacity:0.8;">For demo purposes only</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="main-inner">
+      <div class="stack">
+        <!-- ШАГ 1 -->
+        <section class="card" id="input-panel">
+          <div class="step-label">Ввод проектной информации</div>
+
+          <div class="card-header">
+            <div class="card-title">Описание проекта</div>
+            <div class="card-subtitle">
+              Например: мобильное открытие карты, KYC онлайн, P2P-переводы, лимиты и т.п.
+            </div>
+          </div>
+
+          <textarea id="projectInput" placeholder="Кому продукт, какие операции, какие каналы (мобайл, web), валюты, страны, лимиты..."></textarea>
+
+          <div class="status-row">
+            <button class="primary-btn" id="analyzeBtn">Запустить анализ</button>
+            <div class="status-text" id="statusText">Готов к анализу.</div>
+          </div>
+        </section>
+
+        <!-- ШАГ 2 -->
+        <section class="card" id="output-panel">
+          <div class="right-top-row">
+            <div class="section-label">Результаты анализа</div>
+            <button class="download-btn" id="pdfBtn">Скачать PDF</button>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Краткое резюме проекта</div>
+            <div class="result-body" id="summaryText">
+              Здесь появится краткое резюме проекта.
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Регуляторный охват (Regulatory Scope)</div>
+            <div class="result-body" id="scopeText"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Регуляторные требования (Regulatory Requirements)</div>
+            <div class="result-body" id="requirementsBlock"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Чек-лист соответствия (Compliance Checklist)</div>
+            <div class="result-body" id="checklistBlock"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Риски (Risks)</div>
+            <div class="result-body" id="risksBlock"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Меры по снижению рисков (Risk Mitigation)</div>
+            <div class="result-body" id="mitigationBlock"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="accordion-header open" id="clarifyingHeader">
+              <span>Уточняющие вопросы (Clarifying Questions)</span>
+              <span class="accordion-toggle">▼</span>
+            </div>
+            <div class="accordion-content" id="questionsBlock" style="display:block;"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Итоговое BRD-резюме (BRD Summary)</div>
+            <div class="result-body" id="brdBlock"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">BPMN — текстовое описание процесса</div>
+            <div class="result-body">
+              <pre id="bpmnText"></pre>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Пользовательские истории (User Stories)</div>
+            <div class="result-body" id="storiesBlock"></div>
+          </div>
+
+          <!-- DEBUG JSON -->
+          <div class="result-card" id="rawJsonCard">
+            <div class="accordion-header" id="rawJsonHeader">
+              <span>Показать сырой JSON</span>
+              <span class="accordion-toggle">▼</span>
+            </div>
+            <div class="accordion-content">
+              <pre id="rawJson"></pre>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const BACKEND_BASE = "http://127.0.0.1:8000";
+  const API_URL = BACKEND_BASE + "/analyze";
+  const PDF_URL = BACKEND_BASE + "/export_pdf";
+
+  const projectInput = document.getElementById("projectInput");
+  const analyzeBtn = document.getElementById("analyzeBtn");
+  const statusText = document.getElementById("statusText");
+  const pdfBtn = document.getElementById("pdfBtn");
+
+  const summaryText = document.getElementById("summaryText");
+  const scopeText = document.getElementById("scopeText");
+  const requirementsBlock = document.getElementById("requirementsBlock");
+  const checklistBlock = document.getElementById("checklistBlock");
+  const risksBlock = document.getElementById("risksBlock");
+  const mitigationBlock = document.getElementById("mitigationBlock");
+  const questionsBlock = document.getElementById("questionsBlock");
+  const brdBlock = document.getElementById("brdBlock");
+  const bpmnBlock = document.getElementById("bpmnText");
+  const storiesBlock = document.getElementById("storiesBlock");
+  const rawJsonBlock = document.getElementById("rawJson");
+
+  let lastAnalysis = null;
+
+  analyzeBtn.addEventListener("click", async () => {
+    const description = projectInput.value.trim();
+    if (!description) {
+      alert("Сначала введи описание проекта.");
+      return;
+    }
+
+    analyzeBtn.disabled = true;
+    statusText.textContent = "Анализирую проект…";
+    statusText.style.color = "#1464a5";
+
+    summaryText.innerHTML = "";
+    scopeText.innerHTML = "";
+    requirementsBlock.innerHTML = "";
+    checklistBlock.innerHTML = "";
+    risksBlock.innerHTML = "";
+    mitigationBlock.innerHTML = "";
+    questionsBlock.innerHTML = "";
+    brdBlock.innerHTML = "";
+    bpmnBlock.innerHTML = "";
+    storiesBlock.innerHTML = "";
+    rawJsonBlock.innerHTML = "";
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ description })
+      });
+
+      if (!response.ok) {
+        throw new Error("Ошибка сервера: " + response.status);
+      }
+
+      const data = await response.json();
+      lastAnalysis = data;
+
+      rawJsonBlock.textContent = JSON.stringify(data, null, 2);
+
+      summaryText.textContent = data.project_summary || "";
+      scopeText.textContent = data.regulatory_scope || "";
+
+      // --- Регуляторные Tребования ---
+      if (Array.isArray(data.regulatory_requirements)) {
+        data.regulatory_requirements.forEach(cat => {
+          if (typeof cat === "string") {
+            const p = document.createElement("p");
+            p.textContent = "• " + cat;
+            requirementsBlock.appendChild(p);
+          } else if (cat && typeof cat === "object") {
+            const div = document.createElement("div");
+            if (cat.category || cat.area) {
+              const title = document.createElement("div");
+              title.className = "category-title";
+              title.textContent = cat.category || cat.area;
+              div.appendChild(title);
+            }
+            if (Array.isArray(cat.requirements)) {
+              const ul = document.createElement("ul");
+              cat.requirements.forEach(r => {
+                const li = document.createElement("li");
+                li.textContent = r;
+                ul.appendChild(li);
+              });
+              div.appendChild(ul);
+            }
+            requirementsBlock.appendChild(div);
+          }
+        });
+      }
+
+      // --- Чек-лист ---
+      if (Array.isArray(data.compliance_checklist)) {
+        const ul = document.createElement("ul");
+        data.compliance_checklist.forEach(i => {
+          const li = document.createElement("li");
+          li.textContent = i;
+          ul.appendChild(li);
+        });
+        checklistBlock.appendChild(ul);
+      }
+
+      // --- Риски ---
+      if (Array.isArray(data.risks)) {
+        const ul = document.createElement("ul");
+        data.risks.forEach(r => {
+          const li = document.createElement("li");
+          if (typeof r === "string") {
+            li.textContent = r;
+          } else if (r && typeof r === "object") {
+            li.textContent = r.description || r.risk || "(нет описания)";
+          }
+          ul.appendChild(li);
+        });
+        risksBlock.appendChild(ul);
+      }
+
+      // --- Меры по снижению рисков ---
+      if (Array.isArray(data.risk_mitigation)) {
+        const ul = document.createElement("ul");
+        data.risk_mitigation.forEach(r => {
+          const li = document.createElement("li");
+          if (typeof r === "string") {
+            li.textContent = r;
+          } else if (r && typeof r === "object") {
+            li.textContent = r.action || "(нет описания меры)";
+          }
+          ul.appendChild(li);
+        });
+        mitigationBlock.appendChild(ul);
+      }
+
+      // --- Уточняющие вопросы ---
+      if (Array.isArray(data.clarifying_questions)) {
+        data.clarifying_questions.forEach((q, i) => {
+          const card = document.createElement("div");
+          card.className = "clarifying-card";
+          card.textContent = `${i + 1}. ${q}`;
+          questionsBlock.appendChild(card);
+        });
+      }
+
+      // --- BRD summary ---
+      brdBlock.textContent = data.brd_summary || "";
+
+      // --- BPMN ---
+      bpmnBlock.textContent = data.bpmn_text || "";
+
+      // --- USER STORIES ---
+if (Array.isArray(data.user_stories)) {
+  const ul = document.createElement("ul");
+
+  data.user_stories.forEach((s, idx) => {
+    const li = document.createElement("li");
+
+    if (typeof s === "string") {
+      li.textContent = s;
+    } else if (s && typeof s === "object") {
+      let text =
+        s.title ||
+        s.description ||
+        s.story ||
+        `User Story ${idx + 1}`;
+
+      if (Array.isArray(s.acceptance_criteria) && s.acceptance_criteria.length) {
+        text += " (критерии приёмки: " + s.acceptance_criteria.join("; ") + ")";
+      }
+
+      li.textContent = text;
+    } else {
+      li.textContent = `User Story ${idx + 1}`;
+    }
+
+    ul.appendChild(li);
+  });
+
+  storiesBlock.appendChild(ul);
+}
+
+
+      statusText.textContent = "Готово";
+      statusText.style.color = "#16a34a";
+
+    } catch (err) {
+      console.error("Ошибка при анализе:", err);
+      statusText.textContent = "Ошибка при анализе";
+      statusText.style.color = "red";
+    }
+
+    analyzeBtn.disabled = false;
+  });
+
+  // ==== PDF через бэк ====
+  pdfBtn.addEventListener("click", async () => {
+    if (!lastAnalysis) {
+      alert("Сначала запусти анализ, затем можно скачать PDF.");
+      return;
+    }
+
+    try {
+      pdfBtn.disabled = true;
+      pdfBtn.textContent = "Формирую PDF…";
+
+      console.log("Запрос на PDF, тело:", lastAnalysis);
+
+      const resp = await fetch(PDF_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lastAnalysis)
+      });
+
+      if (!resp.ok) {
+        const txt = await resp.text();
+        console.error("PDF error:", resp.status, txt);
+        alert("Ошибка при генерации PDF: " + resp.status);
+        return;
+      }
+
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AI_Regulatory_Analyst.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+    } catch (e) {
+      console.error("Исключение при генерации PDF:", e);
+      alert("Не удалось сформировать PDF. Подробности в консоли.");
+    } finally {
+      pdfBtn.disabled = false;
+      pdfBtn.textContent = "Скачать PDF";
+    }
+  });
+
+  const clarifyingHeader = document.getElementById("clarifyingHeader");
+  const rawJsonHeader = document.getElementById("rawJsonHeader");
+
+  function toggleAccordion(header) {
+    if (!header) return;
+    header.addEventListener("click", () => {
+      header.classList.toggle("open");
+      const content = header.nextElementSibling;
+      if (content) {
+        content.style.display =
+          content.style.display === "block" ? "none" : "block";
+      }
+    });
+  }
+
+  toggleAccordion(clarifyingHeader);
+  toggleAccordion(rawJsonHeader);
+</script>
+
+</body>
+</html>
